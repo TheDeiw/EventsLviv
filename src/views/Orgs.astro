@@ -56,7 +56,7 @@ const groups = TYPES.map((type) => ({ type, label: T(`orgType.${type}` as Key), 
   h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
   h3 a { text-decoration: none; }
   .groups { padding-top: 32px; }
-  .group { max-width: 1280px; margin: 0 auto; padding: 0 32px 40px; }
+  .group { max-width: var(--page); margin: 0 auto; padding: 0 32px 40px; }
   .group .grid { max-width: none; padding: 0; }
   .group-title { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   @media (max-width: 600px) {

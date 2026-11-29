@@ -194,7 +194,7 @@ const countTpl = T("events.count");
   /* ---------- filters + results ---------- */
   .browse {
     display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-areas: "side find" "side results"; gap: 20px 48px;
-    max-width: 1360px; margin: 0 auto; padding: 40px 32px 24px; scroll-margin-top: 96px;
+    max-width: calc(var(--page) + 80px); margin: 0 auto; padding: 40px 32px 24px; scroll-margin-top: 96px;
   }
   /* the 4px padding keeps focus rings from being clipped by the scroll box */
   .side { grid-area: side; position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px; margin: -4px; }
@@ -225,6 +225,9 @@ const countTpl = T("events.count");
   }
   .clear :global(.icon) { width: 18px; height: 18px; }
   .results .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: none; padding: 0; }
+  /* wide screens: the page grows with --page (global.css), so the list gets a 4th, then 5th column */
+  @media (min-width: 1680px) { .results .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 2100px) { .results .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .empty { padding: 48px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
   .empty p { margin: 0 0 12px; }
   .empty button {

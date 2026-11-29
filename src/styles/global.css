@@ -34,6 +34,8 @@
 }
 :root {
   --r: 16px;
+  /* how wide the content gets; wide screens get more card columns instead of growing side margins */
+  --page: 1280px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --spire-1: #34a853;
   --spire-2: #e5484d;
@@ -150,8 +152,8 @@ a.logo .mark { flex: none; height: var(--h); aspect-ratio: 162 / 192; background
 /* plain white logos ("mono" in cover-bg.json) follow the theme like the site logo: dark on a pale tile in the light theme */
 :root[data-theme="light"] .cover.mono { background: #efece6; }
 :root[data-theme="light"] .cover.mono img { filter: invert(1); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; max-width: 1280px; margin: 0 auto; padding: 0 32px 56px; }
-.pagehead { max-width: 1280px; margin: 0 auto; padding: 32px 32px 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; max-width: var(--page); margin: 0 auto; padding: 0 32px 56px; }
+.pagehead { max-width: var(--page); margin: 0 auto; padding: 32px 32px 24px; }
 .pagehead h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
 .pagehead p { margin: 6px 0 0; color: var(--muted); }
 .back { display: inline-block; margin-bottom: 16px; padding: 6px 0; color: var(--muted); font-size: 14px; text-decoration: none; }
@@ -175,7 +177,7 @@ html.glow body { background: radial-gradient(120% 70% at 50% -10%, var(--glow), 
 .foot-stripe i:nth-child(3) { background: var(--spire-3); }
 .foot-stripe i:nth-child(4) { background: var(--spire-4); }
 .foot-stripe i:nth-child(5) { background: var(--spire-5); }
-.foot-inner { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 40px; max-width: 1360px; margin: 0 auto; padding: 48px 32px 32px; }
+.foot-inner { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 40px; max-width: calc(var(--page) + 80px); margin: 0 auto; padding: 48px 32px 32px; }
 .foot .logo { --h: 48px; }
 .foot p { margin: 12px 0 0; max-width: 36ch; }
 .foot h2 { margin: 0 0 12px; color: var(--text); font-size: 14px; font-weight: 600; letter-spacing: 0; }
@@ -187,7 +189,7 @@ html.glow body { background: radial-gradient(120% 70% at 50% -10%, var(--glow), 
   color: var(--text); border: 1px solid var(--line); transition: background-color 150ms ease, transform 160ms var(--ease-out);
 }
 .foot-cta:active { transform: scale(0.97); }
-.foot-bottom { display: flex; justify-content: space-between; gap: 16px; max-width: 1360px; margin: 0 auto; padding: 16px 32px 32px; border-top: 1px solid var(--line); font-size: 13px; }
+.foot-bottom { display: flex; justify-content: space-between; gap: 16px; max-width: calc(var(--page) + 80px); margin: 0 auto; padding: 16px 32px 32px; border-top: 1px solid var(--line); font-size: 13px; }
 @media (hover: hover) and (pointer: fine) {
   .foot a:hover { color: var(--text); }
   .foot-cta:hover { background: var(--surface-2); }
@@ -201,3 +203,7 @@ html.glow body { background: radial-gradient(120% 70% at 50% -10%, var(--glow), 
   .grid { padding: 0 16px 40px; }
   .pagehead { padding: 24px 16px 16px; }
 }
+
+/* wide screens: let the content grow so the card grids gain a 4th, then 5th column */
+@media (min-width: 1680px) { :root { --page: 1560px; } }
+@media (min-width: 2100px) { :root { --page: 1920px; } }

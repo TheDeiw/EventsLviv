@@ -2527,7 +2527,14 @@
       }
     ],
     "cover": "images/level/cover.svg",
-    "gallery": []
+    "gallery": [
+      "images/level/1.webp",
+      "images/level/2.webp",
+      "images/level/3.webp",
+      "images/level/4.webp",
+      "images/level/5.webp",
+      "images/level/6.webp"
+    ]
   },
   {
     "id": "zhyvyi-rukh",
