@@ -34,6 +34,14 @@ const NAV = [
     <meta name="description" content={description} />
     {/* Google Search Console ownership check for https://event.lviv.ua/*/}
     <meta name="google-site-verification" content="HnW95rNOxaTVfZutqlzEixuJ6WrAydV_5nV5eqtpVuo" />
+    {/* Google Analytics, property "Events Lviv" */}
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EB88HZSDGD"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EB88HZSDGD');
+    </script>
     {/* canonical, hreflang and share tags need absolute URLs, so they come from `site` in astro.config.mjs */}
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
